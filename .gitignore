@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ipynb_checkpoints/
+.venv/
+venv/
+env/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editors
+.idea/
+.vscode/
+*.swp
+
+# Raw dataset cache (re-downloaded by src/data_loader.py)
+data/*.csv
+data/*.arff
+data/*.zip
+data/*.xlsx
+!data/README.md
+
+# Notebook checkpoints
+notebooks/.ipynb_checkpoints/

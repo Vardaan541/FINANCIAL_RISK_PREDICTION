@@ -1,0 +1,517 @@
+{
+  "model": "xgboost",
+  "features": [
+    {
+      "feature": "X27",
+      "formula": "profit on operating activities / financial expenses",
+      "plain": "Interest coverage from operating profit.",
+      "group": "Leverage",
+      "mean_abs_shap": 0.6333619952201843,
+      "label": "X27: profit on operating activities / financial expenses"
+    },
+    {
+      "feature": "X46",
+      "formula": "(current assets - inventory) / short-term liabilities",
+      "plain": "Quick ratio: current assets excluding stock, versus short-term debt.",
+      "group": "Liquidity",
+      "mean_abs_shap": 0.5026640295982361,
+      "label": "X46: (current assets - inventory) / short-term liabilities"
+    },
+    {
+      "feature": "X26",
+      "formula": "(net profit + depreciation) / total liabilities",
+      "plain": "Cash-like earnings covering total debt.",
+      "group": "Leverage",
+      "mean_abs_shap": 0.3884642720222473,
+      "label": "X26: (net profit + depreciation) / total liabilities"
+    },
+    {
+      "feature": "X24",
+      "formula": "gross profit (in 3 years) / total assets",
+      "plain": "Three-year gross profit relative to assets.",
+      "group": "Profitability",
+      "mean_abs_shap": 0.3580595850944519,
+      "label": "X24: gross profit (in 3 years) / total assets"
+    },
+    {
+      "feature": "X5",
+      "formula": "[(cash + short-term securities + receivables - short-term liabilities) / (operating expenses - depreciation)] * 365",
+      "plain": "Cash-position days: how long the liquid surplus could fund operations.",
+      "group": "Liquidity",
+      "mean_abs_shap": 0.3510397672653198,
+      "label": "X5: [(cash + short-term securities + receivables - short-term liabilities) / (operating expenses - depreciation)] * 365"
+    },
+    {
+      "feature": "X34",
+      "formula": "operating expenses / total liabilities",
+      "plain": "Operating cost load versus total debt.",
+      "group": "Efficiency",
+      "mean_abs_shap": 0.3026638627052307,
+      "label": "X34: operating expenses / total liabilities"
+    },
+    {
+      "feature": "X21",
+      "formula": "sales (n) / sales (n-1)",
+      "plain": "Sales growth versus the previous year.",
+      "group": "Efficiency",
+      "mean_abs_shap": 0.27984926104545593,
+      "label": "X21: sales (n) / sales (n-1)"
+    },
+    {
+      "feature": "X39",
+      "formula": "profit on sales / sales",
+      "plain": "Sales profit margin.",
+      "group": "Profitability",
+      "mean_abs_shap": 0.2794279158115387,
+      "label": "X39: profit on sales / sales"
+    },
+    {
+      "feature": "X58",
+      "formula": "total costs / total sales",
+      "plain": "Cost ratio: how much of sales is consumed by costs.",
+      "group": "Profitability",
+      "mean_abs_shap": 0.2309758961200714,
+      "label": "X58: total costs / total sales"
+    },
+    {
+      "feature": "X13",
+      "formula": "(gross profit + depreciation) / sales",
+      "plain": "Cash-like profit margin on sales.",
+      "group": "Profitability",
+      "mean_abs_shap": 0.2065533697605133,
+      "label": "X13: (gross profit + depreciation) / sales"
+    },
+    {
+      "feature": "X29",
+      "formula": "logarithm of total assets",
+      "plain": "Company size (log of total assets).",
+      "group": "Size",
+      "mean_abs_shap": 0.16445904970169067,
+      "label": "X29: logarithm of total assets"
+    },
+    {
+      "feature": "X38",
+      "formula": "constant capital / total assets",
+      "plain": "Long-term capital (equity + long-term debt) as a share of assets.",
+      "group": "Leverage",
+      "mean_abs_shap": 0.15178710222244263,
+      "label": "X38: constant capital / total assets"
+    },
+    {
+      "feature": "X9",
+      "formula": "sales / total assets",
+      "plain": "Asset turnover: how much sales each unit of assets generates.",
+      "group": "Efficiency",
+      "mean_abs_shap": 0.13696600496768951,
+      "label": "X9: sales / total assets"
+    },
+    {
+      "feature": "X35",
+      "formula": "profit on sales / total assets",
+      "plain": "Sales profit relative to assets.",
+      "group": "Profitability",
+      "mean_abs_shap": 0.13668614625930786,
+      "label": "X35: profit on sales / total assets"
+    },
+    {
+      "feature": "X40",
+      "formula": "(current assets - inventory - receivables) / short-term liabilities",
+      "plain": "Cash ratio: very liquid assets versus short-term debt.",
+      "group": "Liquidity",
+      "mean_abs_shap": 0.13334646821022034,
+      "label": "X40: (current assets - inventory - receivables) / short-term liabilities"
+    },
+    {
+      "feature": "X41",
+      "formula": "total liabilities / ((profit on operating activities + depreciation) * (12/365))",
+      "plain": "Liabilities relative to annualised operating cash profit.",
+      "group": "Leverage",
+      "mean_abs_shap": 0.12741446495056152,
+      "label": "X41: total liabilities / ((profit on operating activities + depreciation) * (12/365))"
+    },
+    {
+      "feature": "X30",
+      "formula": "(total liabilities - cash) / sales",
+      "plain": "Net debt load relative to sales.",
+      "group": "Leverage",
+      "mean_abs_shap": 0.12567709386348724,
+      "label": "X30: (total liabilities - cash) / sales"
+    },
+    {
+      "feature": "X20",
+      "formula": "(inventory * 365) / sales",
+      "plain": "Inventory days: how long stock sits before being sold.",
+      "group": "Efficiency",
+      "mean_abs_shap": 0.12097640335559845,
+      "label": "X20: (inventory * 365) / sales"
+    },
+    {
+      "feature": "X6",
+      "formula": "retained earnings / total assets",
+      "plain": "Accumulated profits kept in the business, relative to assets.",
+      "group": "Profitability",
+      "mean_abs_shap": 0.11867581307888031,
+      "label": "X6: retained earnings / total assets"
+    },
+    {
+      "feature": "X55",
+      "formula": "working capital",
+      "plain": "Current assets minus current liabilities (not a ratio; a level).",
+      "group": "Liquidity",
+      "mean_abs_shap": 0.11754206568002701,
+      "label": "X55: working capital"
+    },
+    {
+      "feature": "X33",
+      "formula": "operating expenses / short-term liabilities",
+      "plain": "Operating cost load versus short-term debt.",
+      "group": "Efficiency",
+      "mean_abs_shap": 0.10687804967164993,
+      "label": "X33: operating expenses / short-term liabilities"
+    },
+    {
+      "feature": "X22",
+      "formula": "profit on operating activities / total assets",
+      "plain": "Operating return on assets.",
+      "group": "Profitability",
+      "mean_abs_shap": 0.10128981620073318,
+      "label": "X22: profit on operating activities / total assets"
+    },
+    {
+      "feature": "X37",
+      "formula": "(current assets - inventories) / long-term liabilities",
+      "plain": "Quick assets covering long-term debt. Often missing when long-term debt is 0.",
+      "group": "Liquidity",
+      "mean_abs_shap": 0.09250665456056595,
+      "label": "X37: (current assets - inventories) / long-term liabilities"
+    },
+    {
+      "feature": "X25",
+      "formula": "(equity - share capital) / total assets",
+      "plain": "Reserves and retained equity relative to assets.",
+      "group": "Leverage",
+      "mean_abs_shap": 0.08951210975646973,
+      "label": "X25: (equity - share capital) / total assets"
+    },
+    {
+      "feature": "X42",
+      "formula": "profit on operating activities / sales",
+      "plain": "Operating profit margin.",
+      "group": "Profitability",
+      "mean_abs_shap": 0.08420519530773163,
+      "label": "X42: profit on operating activities / sales"
+    },
+    {
+      "feature": "X16",
+      "formula": "(gross profit + depreciation) / total liabilities",
+      "plain": "Cash-like profit covering total debt.",
+      "group": "Leverage",
+      "mean_abs_shap": 0.07787393033504486,
+      "label": "X16: (gross profit + depreciation) / total liabilities"
+    },
+    {
+      "feature": "X44",
+      "formula": "(receivables * 365) / sales",
+      "plain": "Receivable days: how long customers take to pay.",
+      "group": "Efficiency",
+      "mean_abs_shap": 0.07738115638494492,
+      "label": "X44: (receivables * 365) / sales"
+    },
+    {
+      "feature": "X19",
+      "formula": "gross profit / sales",
+      "plain": "Gross profit margin.",
+      "group": "Profitability",
+      "mean_abs_shap": 0.07616007328033447,
+      "label": "X19: gross profit / sales"
+    },
+    {
+      "feature": "X57",
+      "formula": "(current assets - inventory - short-term liabilities) / (sales - gross profit - depreciation)",
+      "plain": "A liquidity / cost coverage mix ratio.",
+      "group": "Liquidity",
+      "mean_abs_shap": 0.06967391818761826,
+      "label": "X57: (current assets - inventory - short-term liabilities) / (sales - gross profit - depreciation)"
+    },
+    {
+      "feature": "X36",
+      "formula": "total sales / total assets",
+      "plain": "Sales generated per unit of assets.",
+      "group": "Efficiency",
+      "mean_abs_shap": 0.06941146403551102,
+      "label": "X36: total sales / total assets"
+    },
+    {
+      "feature": "X12",
+      "formula": "gross profit / short-term liabilities",
+      "plain": "Gross profit available to cover short-term debts.",
+      "group": "Profitability",
+      "mean_abs_shap": 0.06863310188055038,
+      "label": "X12: gross profit / short-term liabilities"
+    },
+    {
+      "feature": "X4",
+      "formula": "current assets / short-term liabilities",
+      "plain": "Current ratio: can short-term debts be covered by current assets?",
+      "group": "Liquidity",
+      "mean_abs_shap": 0.06568237394094467,
+      "label": "X4: current assets / short-term liabilities"
+    },
+    {
+      "feature": "X56",
+      "formula": "(sales - cost of products sold) / sales",
+      "plain": "Gross margin on sales.",
+      "group": "Profitability",
+      "mean_abs_shap": 0.06475168466567993,
+      "label": "X56: (sales - cost of products sold) / sales"
+    },
+    {
+      "feature": "X64",
+      "formula": "sales / fixed assets",
+      "plain": "Fixed-asset turnover.",
+      "group": "Efficiency",
+      "mean_abs_shap": 0.06458672136068344,
+      "label": "X64: sales / fixed assets"
+    },
+    {
+      "feature": "X23",
+      "formula": "net profit / sales",
+      "plain": "Net profit margin.",
+      "group": "Profitability",
+      "mean_abs_shap": 0.06398674845695496,
+      "label": "X23: net profit / sales"
+    },
+    {
+      "feature": "X32",
+      "formula": "(current liabilities * 365) / cost of products sold",
+      "plain": "Days of COGS represented by current liabilities.",
+      "group": "Efficiency",
+      "mean_abs_shap": 0.06241221725940704,
+      "label": "X32: (current liabilities * 365) / cost of products sold"
+    },
+    {
+      "feature": "X49",
+      "formula": "EBITDA / sales",
+      "plain": "EBITDA margin.",
+      "group": "Profitability",
+      "mean_abs_shap": 0.059944506734609604,
+      "label": "X49: EBITDA / sales"
+    },
+    {
+      "feature": "X47",
+      "formula": "(inventory * 365) / cost of products sold",
+      "plain": "Inventory days based on cost of goods sold.",
+      "group": "Efficiency",
+      "mean_abs_shap": 0.05986069515347481,
+      "label": "X47: (inventory * 365) / cost of products sold"
+    },
+    {
+      "feature": "X61",
+      "formula": "sales / receivables",
+      "plain": "Receivables turnover.",
+      "group": "Efficiency",
+      "mean_abs_shap": 0.059582315385341644,
+      "label": "X61: sales / receivables"
+    },
+    {
+      "feature": "X52",
+      "formula": "(short-term liabilities * 365) / cost of products sold",
+      "plain": "Days of COGS represented by short-term debt.",
+      "group": "Efficiency",
+      "mean_abs_shap": 0.0571991503238678,
+      "label": "X52: (short-term liabilities * 365) / cost of products sold"
+    },
+    {
+      "feature": "X62",
+      "formula": "(short-term liabilities * 365) / sales",
+      "plain": "Short-term liability days versus sales.",
+      "group": "Efficiency",
+      "mean_abs_shap": 0.05492548644542694,
+      "label": "X62: (short-term liabilities * 365) / sales"
+    },
+    {
+      "feature": "X51",
+      "formula": "short-term liabilities / total assets",
+      "plain": "Short-term debt as a share of assets.",
+      "group": "Leverage",
+      "mean_abs_shap": 0.05307109281420708,
+      "label": "X51: short-term liabilities / total assets"
+    },
+    {
+      "feature": "X15",
+      "formula": "(total liabilities * 365) / (gross profit + depreciation)",
+      "plain": "Days of cash profit needed to repay all liabilities.",
+      "group": "Leverage",
+      "mean_abs_shap": 0.049763306975364685,
+      "label": "X15: (total liabilities * 365) / (gross profit + depreciation)"
+    },
+    {
+      "feature": "X3",
+      "formula": "working capital / total assets",
+      "plain": "Share of assets that is short-term operating liquidity.",
+      "group": "Liquidity",
+      "mean_abs_shap": 0.04681362211704254,
+      "label": "X3: working capital / total assets"
+    },
+    {
+      "feature": "X48",
+      "formula": "EBITDA / total assets",
+      "plain": "EBITDA return on assets.",
+      "group": "Profitability",
+      "mean_abs_shap": 0.04544869065284729,
+      "label": "X48: EBITDA / total assets"
+    },
+    {
+      "feature": "X43",
+      "formula": "rotation receivables + inventory turnover in days",
+      "plain": "Operating cycle length in days.",
+      "group": "Efficiency",
+      "mean_abs_shap": 0.04160299152135849,
+      "label": "X43: rotation receivables + inventory turnover in days"
+    },
+    {
+      "feature": "X60",
+      "formula": "sales / inventory",
+      "plain": "Inventory turnover.",
+      "group": "Efficiency",
+      "mean_abs_shap": 0.0384456068277359,
+      "label": "X60: sales / inventory"
+    },
+    {
+      "feature": "X7",
+      "formula": "EBIT / total assets",
+      "plain": "Operating profitability before interest and tax.",
+      "group": "Profitability",
+      "mean_abs_shap": 0.0379999540746212,
+      "label": "X7: EBIT / total assets"
+    },
+    {
+      "feature": "X54",
+      "formula": "constant capital / fixed assets",
+      "plain": "Long-term capital covering fixed assets.",
+      "group": "Leverage",
+      "mean_abs_shap": 0.03382238745689392,
+      "label": "X54: constant capital / fixed assets"
+    },
+    {
+      "feature": "X31",
+      "formula": "(gross profit + interest) / sales",
+      "plain": "Gross profit plus interest, as a share of sales.",
+      "group": "Profitability",
+      "mean_abs_shap": 0.030623096972703934,
+      "label": "X31: (gross profit + interest) / sales"
+    },
+    {
+      "feature": "X1",
+      "formula": "net profit / total assets",
+      "plain": "Return on assets: profit earned from the company's assets.",
+      "group": "Profitability",
+      "mean_abs_shap": 0.030621740967035294,
+      "label": "X1: net profit / total assets"
+    },
+    {
+      "feature": "X45",
+      "formula": "net profit / inventory",
+      "plain": "Profit generated per unit of inventory.",
+      "group": "Efficiency",
+      "mean_abs_shap": 0.029203373938798904,
+      "label": "X45: net profit / inventory"
+    },
+    {
+      "feature": "X11",
+      "formula": "(gross profit + extraordinary items + financial expenses) / total assets",
+      "plain": "Broad profitability relative to assets.",
+      "group": "Profitability",
+      "mean_abs_shap": 0.028290534391999245,
+      "label": "X11: (gross profit + extraordinary items + financial expenses) / total assets"
+    },
+    {
+      "feature": "X63",
+      "formula": "sales / short-term liabilities",
+      "plain": "Sales covering short-term debt.",
+      "group": "Efficiency",
+      "mean_abs_shap": 0.027787858620285988,
+      "label": "X63: sales / short-term liabilities"
+    },
+    {
+      "feature": "X50",
+      "formula": "current assets / total liabilities",
+      "plain": "Current assets covering all liabilities.",
+      "group": "Liquidity",
+      "mean_abs_shap": 0.02409745380282402,
+      "label": "X50: current assets / total liabilities"
+    },
+    {
+      "feature": "X59",
+      "formula": "long-term liabilities / equity",
+      "plain": "Long-term debt relative to shareholders' equity.",
+      "group": "Leverage",
+      "mean_abs_shap": 0.022547464817762375,
+      "label": "X59: long-term liabilities / equity"
+    },
+    {
+      "feature": "X10",
+      "formula": "equity / total assets",
+      "plain": "Solvency: fraction of assets owned by shareholders, not creditors.",
+      "group": "Leverage",
+      "mean_abs_shap": 0.02208484709262848,
+      "label": "X10: equity / total assets"
+    },
+    {
+      "feature": "X53",
+      "formula": "equity / fixed assets",
+      "plain": "Equity financing of long-term assets.",
+      "group": "Leverage",
+      "mean_abs_shap": 0.021983828395605087,
+      "label": "X53: equity / fixed assets"
+    },
+    {
+      "feature": "X2",
+      "formula": "total liabilities / total assets",
+      "plain": "Leverage: how much of the assets are financed by debt.",
+      "group": "Leverage",
+      "mean_abs_shap": 0.017954640090465546,
+      "label": "X2: total liabilities / total assets"
+    },
+    {
+      "feature": "X8",
+      "formula": "book value of equity / total liabilities",
+      "plain": "Equity cushion relative to total debt.",
+      "group": "Leverage",
+      "mean_abs_shap": 0.01437954232096672,
+      "label": "X8: book value of equity / total liabilities"
+    },
+    {
+      "feature": "X28",
+      "formula": "working capital / fixed assets",
+      "plain": "Working capital relative to long-term assets.",
+      "group": "Liquidity",
+      "mean_abs_shap": 0.013536124490201473,
+      "label": "X28: working capital / fixed assets"
+    },
+    {
+      "feature": "X17",
+      "formula": "total assets / total liabilities",
+      "plain": "Inverse leverage: assets available per unit of debt.",
+      "group": "Leverage",
+      "mean_abs_shap": 0.013078859075903893,
+      "label": "X17: total assets / total liabilities"
+    },
+    {
+      "feature": "X18",
+      "formula": "gross profit / total assets",
+      "plain": "Gross profitability of the asset base.",
+      "group": "Profitability",
+      "mean_abs_shap": 0.002840154804289341,
+      "label": "X18: gross profit / total assets"
+    },
+    {
+      "feature": "X14",
+      "formula": "(gross profit + interest) / total assets",
+      "plain": "Profit plus interest, relative to assets.",
+      "group": "Profitability",
+      "mean_abs_shap": 0.0,
+      "label": "X14: (gross profit + interest) / total assets"
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Check financial risk</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <nav class="nav">
+    <div class="brand">Financial Distress Prediction</div>
+    <div class="nav-links">
+      <a class="active" href="/">Check a company</a>
+      <a href="/performance">Model Performance</a>
+    </div>
+  </nav>
+
+  <main class="wrap">
+    <h1>How risky does this company look?</h1>
+    <p class="lede">
+      Type numbers from a normal annual report — assets, debts, sales, profit.
+      You do <strong>not</strong> need financial ratios. Leave any box empty if
+      you do not have that figure. This is a <strong>risk estimate</strong>,
+      not a guarantee and not financial advice.
+    </p>
+
+    <div class="grid">
+      <section class="card">
+        <div class="row">
+          <button type="button" id="load-low">Try a healthier example</button>
+          <button type="button" class="secondary" id="load-high">Try a weaker example</button>
+          <button type="button" class="secondary" id="clear">Clear</button>
+        </div>
+        <p class="muted" id="example-note">
+          Use the same currency in every box (rupees, dollars, zloty — it does not matter).
+        </p>
+
+        <form id="form">
+          <div class="group">
+            <h3>Start here</h3>
+            <p class="muted">These 10 numbers are enough for a first check.</p>
+            <div class="fields fields-simple" id="core-fields"></div>
+          </div>
+          <details class="more-box">
+            <summary>I have more numbers from the report (optional)</summary>
+            <p class="muted">Extra boxes improve the estimate. Skip any you do not know.</p>
+            <div class="fields fields-simple" id="extra-fields"></div>
+          </details>
+        </form>
+
+        <div class="row" style="margin-top: 16px;">
+          <button type="submit" form="form" id="predict-btn">Check financial risk</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Result</h2>
+        <p class="note">Empty boxes use typical values from similar historical companies. Fill more boxes for a better estimate.</p>
+        <div id="status" class="muted" style="margin-top:12px;">No check yet.</div>
+        <div id="result" hidden>
+          <div class="gauge-wrap">
+            <span id="risk-pill" class="risk-pill">LOW</span>
+            <div class="prob" id="prob">0%</div>
+            <div class="muted">Estimated chance of financial distress within about 3 years</div>
+            <div class="gauge"><span id="gauge-bar"></span></div>
+          </div>
+          <p class="muted" id="compute-note"></p>
+          <h3>What pushed this score</h3>
+          <div id="factors"></div>
+        </div>
+        <p id="error" class="error"></p>
+      </section>
+    </div>
+  </main>
+  <script src="/js/app.js"></script>
+</body>
+</html>

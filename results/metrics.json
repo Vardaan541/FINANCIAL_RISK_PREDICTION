@@ -1,0 +1,303 @@
+{
+  "metadata": {
+    "model_name": "xgboost",
+    "threshold": 0.63,
+    "feature_names": [
+      "X1",
+      "X2",
+      "X3",
+      "X4",
+      "X5",
+      "X6",
+      "X7",
+      "X8",
+      "X9",
+      "X10",
+      "X11",
+      "X12",
+      "X13",
+      "X14",
+      "X15",
+      "X16",
+      "X17",
+      "X18",
+      "X19",
+      "X20",
+      "X21",
+      "X22",
+      "X23",
+      "X24",
+      "X25",
+      "X26",
+      "X27",
+      "X28",
+      "X29",
+      "X30",
+      "X31",
+      "X32",
+      "X33",
+      "X34",
+      "X35",
+      "X36",
+      "X37",
+      "X38",
+      "X39",
+      "X40",
+      "X41",
+      "X42",
+      "X43",
+      "X44",
+      "X45",
+      "X46",
+      "X47",
+      "X48",
+      "X49",
+      "X50",
+      "X51",
+      "X52",
+      "X53",
+      "X54",
+      "X55",
+      "X56",
+      "X57",
+      "X58",
+      "X59",
+      "X60",
+      "X61",
+      "X62",
+      "X63",
+      "X64"
+    ],
+    "random_state": 42,
+    "imbalance_strategy": "class_weight='balanced' for LR/RF; scale_pos_weight=n_neg/n_pos for XGBoost; F1-maximising threshold tuned on validation only",
+    "selection_rule": "highest validation PR-AUC",
+    "dataset": {
+      "name": "UCI Polish Companies Bankruptcy Data",
+      "id": 365,
+      "forecast_year": 3,
+      "n_rows": 10503,
+      "n_features": 64,
+      "n_bankrupt": 495,
+      "n_healthy": 10008,
+      "bankrupt_rate": 0.04712939160239932,
+      "missing_cells": 9888
+    },
+    "split_sizes": {
+      "fit": 6721,
+      "validation": 1681,
+      "test": 2101
+    }
+  },
+  "validation": {
+    "logistic_regression": {
+      "threshold": 0.5,
+      "accuracy": 0.735871505056514,
+      "precision": 0.0898876404494382,
+      "recall": 0.5063291139240507,
+      "f1": 0.15267175572519084,
+      "roc_auc": 0.7045702365713744,
+      "pr_auc": 0.12567490428603176,
+      "confusion_matrix": [
+        [
+          1197,
+          405
+        ],
+        [
+          39,
+          40
+        ]
+      ],
+      "n_samples": 1681,
+      "n_positive": 79
+    },
+    "random_forest": {
+      "threshold": 0.5,
+      "accuracy": 0.917906008328376,
+      "precision": 0.21904761904761905,
+      "recall": 0.2911392405063291,
+      "f1": 0.25,
+      "roc_auc": 0.8123706126835128,
+      "pr_auc": 0.30473409604280427,
+      "confusion_matrix": [
+        [
+          1520,
+          82
+        ],
+        [
+          56,
+          23
+        ]
+      ],
+      "n_samples": 1681,
+      "n_positive": 79
+    },
+    "xgboost": {
+      "threshold": 0.5,
+      "accuracy": 0.9535990481856038,
+      "precision": 0.5053763440860215,
+      "recall": 0.5949367088607594,
+      "f1": 0.5465116279069767,
+      "roc_auc": 0.891219835964538,
+      "pr_auc": 0.584294130266854,
+      "confusion_matrix": [
+        [
+          1556,
+          46
+        ],
+        [
+          32,
+          47
+        ]
+      ],
+      "n_samples": 1681,
+      "n_positive": 79
+    }
+  },
+  "test": {
+    "xgboost": {
+      "threshold": 0.63,
+      "accuracy": 0.957163255592575,
+      "precision": 0.5569620253164557,
+      "recall": 0.4444444444444444,
+      "f1": 0.4943820224719101,
+      "roc_auc": 0.9098830462466826,
+      "pr_auc": 0.5826198502054057,
+      "confusion_matrix": [
+        [
+          1967,
+          35
+        ],
+        [
+          55,
+          44
+        ]
+      ],
+      "n_samples": 2101,
+      "n_positive": 99
+    }
+  },
+  "selected_model": "xgboost",
+  "threshold": 0.63,
+  "top_features": [
+    {
+      "feature": "X27",
+      "formula": "profit on operating activities / financial expenses",
+      "plain": "Interest coverage from operating profit.",
+      "group": "Leverage",
+      "mean_abs_shap": 0.6333619952201843,
+      "label": "X27: profit on operating activities / financial expenses"
+    },
+    {
+      "feature": "X46",
+      "formula": "(current assets - inventory) / short-term liabilities",
+      "plain": "Quick ratio: current assets excluding stock, versus short-term debt.",
+      "group": "Liquidity",
+      "mean_abs_shap": 0.5026640295982361,
+      "label": "X46: (current assets - inventory) / short-term liabilities"
+    },
+    {
+      "feature": "X26",
+      "formula": "(net profit + depreciation) / total liabilities",
+      "plain": "Cash-like earnings covering total debt.",
+      "group": "Leverage",
+      "mean_abs_shap": 0.3884642720222473,
+      "label": "X26: (net profit + depreciation) / total liabilities"
+    },
+    {
+      "feature": "X24",
+      "formula": "gross profit (in 3 years) / total assets",
+      "plain": "Three-year gross profit relative to assets.",
+      "group": "Profitability",
+      "mean_abs_shap": 0.3580595850944519,
+      "label": "X24: gross profit (in 3 years) / total assets"
+    },
+    {
+      "feature": "X5",
+      "formula": "[(cash + short-term securities + receivables - short-term liabilities) / (operating expenses - depreciation)] * 365",
+      "plain": "Cash-position days: how long the liquid surplus could fund operations.",
+      "group": "Liquidity",
+      "mean_abs_shap": 0.3510397672653198,
+      "label": "X5: [(cash + short-term securities + receivables - short-term liabilities) / (operating expenses - depreciation)] * 365"
+    },
+    {
+      "feature": "X34",
+      "formula": "operating expenses / total liabilities",
+      "plain": "Operating cost load versus total debt.",
+      "group": "Efficiency",
+      "mean_abs_shap": 0.3026638627052307,
+      "label": "X34: operating expenses / total liabilities"
+    },
+    {
+      "feature": "X21",
+      "formula": "sales (n) / sales (n-1)",
+      "plain": "Sales growth versus the previous year.",
+      "group": "Efficiency",
+      "mean_abs_shap": 0.27984926104545593,
+      "label": "X21: sales (n) / sales (n-1)"
+    },
+    {
+      "feature": "X39",
+      "formula": "profit on sales / sales",
+      "plain": "Sales profit margin.",
+      "group": "Profitability",
+      "mean_abs_shap": 0.2794279158115387,
+      "label": "X39: profit on sales / sales"
+    },
+    {
+      "feature": "X58",
+      "formula": "total costs / total sales",
+      "plain": "Cost ratio: how much of sales is consumed by costs.",
+      "group": "Profitability",
+      "mean_abs_shap": 0.2309758961200714,
+      "label": "X58: total costs / total sales"
+    },
+    {
+      "feature": "X13",
+      "formula": "(gross profit + depreciation) / sales",
+      "plain": "Cash-like profit margin on sales.",
+      "group": "Profitability",
+      "mean_abs_shap": 0.2065533697605133,
+      "label": "X13: (gross profit + depreciation) / sales"
+    },
+    {
+      "feature": "X29",
+      "formula": "logarithm of total assets",
+      "plain": "Company size (log of total assets).",
+      "group": "Size",
+      "mean_abs_shap": 0.16445904970169067,
+      "label": "X29: logarithm of total assets"
+    },
+    {
+      "feature": "X38",
+      "formula": "constant capital / total assets",
+      "plain": "Long-term capital (equity + long-term debt) as a share of assets.",
+      "group": "Leverage",
+      "mean_abs_shap": 0.15178710222244263,
+      "label": "X38: constant capital / total assets"
+    },
+    {
+      "feature": "X9",
+      "formula": "sales / total assets",
+      "plain": "Asset turnover: how much sales each unit of assets generates.",
+      "group": "Efficiency",
+      "mean_abs_shap": 0.13696600496768951,
+      "label": "X9: sales / total assets"
+    },
+    {
+      "feature": "X35",
+      "formula": "profit on sales / total assets",
+      "plain": "Sales profit relative to assets.",
+      "group": "Profitability",
+      "mean_abs_shap": 0.13668614625930786,
+      "label": "X35: profit on sales / total assets"
+    },
+    {
+      "feature": "X40",
+      "formula": "(current assets - inventory - receivables) / short-term liabilities",
+      "plain": "Cash ratio: very liquid assets versus short-term debt.",
+      "group": "Liquidity",
+      "mean_abs_shap": 0.13334646821022034,
+      "label": "X40: (current assets - inventory - receivables) / short-term liabilities"
+    }
+  ]
+}

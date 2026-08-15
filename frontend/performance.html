@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Model Performance</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <nav class="nav">
+    <div class="brand">Financial Distress Prediction</div>
+    <div class="nav-links">
+      <a href="/">Prediction</a>
+      <a class="active" href="/performance">Model Performance</a>
+    </div>
+  </nav>
+
+  <main class="wrap">
+    <h1>Model performance</h1>
+    <p class="lede">
+      Metrics come from the real training run in <code>src/train.py</code>.
+      Models were compared on a validation split. The winner was evaluated
+      once on the held-out test set. Accuracy looks high because most companies
+      never go bankrupt — look at recall, F1, ROC-AUC and especially PR-AUC.
+    </p>
+
+    <section class="card">
+      <h2>Selected model (test set)</h2>
+      <div class="metrics" id="test-metrics"></div>
+    </section>
+
+    <section class="card" style="margin-top:20px;">
+      <h2>Validation comparison</h2>
+      <p class="muted">Used to choose the final model. Test numbers are not used for selection.</p>
+      <div style="overflow-x:auto;"><table id="comparison"></table></div>
+    </section>
+
+    <section class="card" style="margin-top:20px;">
+      <h2>Plots</h2>
+      <div class="plot-grid">
+        <div>
+          <h3>Confusion matrix</h3>
+          <img class="plot" src="/plots/confusion_matrix.png" alt="Confusion matrix" />
+        </div>
+        <div>
+          <h3>ROC curve</h3>
+          <img class="plot" src="/plots/roc_curve.png" alt="ROC curve" />
+        </div>
+        <div>
+          <h3>Precision-recall curve</h3>
+          <img class="plot" src="/plots/pr_curve.png" alt="PR curve" />
+        </div>
+        <div>
+          <h3>Global SHAP importance</h3>
+          <img class="plot" src="/plots/feature_importance.png" alt="Feature importance" />
+        </div>
+      </div>
+    </section>
+
+    <section class="card" style="margin-top:20px;">
+      <h2>Top financial ratios (global SHAP)</h2>
+      <div style="overflow-x:auto;"><table id="shap-table"></table></div>
+    </section>
+  </main>
+  <script src="/js/performance.js"></script>
+</body>
+</html>
